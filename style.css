@@ -1,0 +1,691 @@
+
+:root {
+    --primary: #FF6B6B;
+    --secondary: #4ECDC4;
+    --accent: #FFE66D;
+    --dark: #2C3E50;
+}
+
+/* خلفية مبهجة برسومات هندسية وأقلام ونجوم ملونة تظهر بوضوح في كل المتصفحات */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #E0F2FE;
+    background-image: 
+        radial-gradient(#BAE6FD 20%, transparent 20%),
+        radial-gradient(#FDE68A 20%, transparent 20%),
+        url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://w3.org points='50,10 56,30 78,30 60,42 66,62 50,50 34,62 40,42 22,30 44,30' fill='%23F59E0B' fill-opacity='0.25'/%3E%3Crect x='10' y='70' width='22' height='16' rx='3' fill='%233B82F6' fill-opacity='0.22'/%3E%3Ccircle cx='82' cy='80' r='10' fill='%23EC4899' fill-opacity='0.22'/%3E%3C/svg%3E");
+    background-size: 50px 50px, 50px 50px, 100px 100px;
+    background-position: 0 0, 25px 25px, 0 0;
+    margin: 0;
+    padding: 12px;
+    color: var(--dark);
+    text-align: center;
+}
+
+/* تصغير الشريط البرتقالي العلوي وجعله أنيقاً ومدمجاً */
+.header {
+    background: linear-gradient(135deg, #FF6B6B, #FF8E53);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(255, 107, 107, 0.25);
+    max-width: 650px;
+    margin: 0 auto 15px auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.header h1 {
+    font-size: 1.15em;
+    margin: 0;
+}
+
+.header p {
+    display: none; /* إخفاء السطر الفرعي لتقليل الارتفاع */
+}
+
+.score-board {
+    background: rgba(255, 255, 255, 0.28);
+    padding: 4px 14px;
+    border-radius: 15px;
+    font-weight: bold;
+    font-size: 1em;
+    margin: 0;
+}
+
+.tabs {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+}
+
+.tab-btn {
+    padding: 10px 20px;
+    font-size: 1.1em;
+    font-weight: bold;
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    background: white;
+    color: var(--dark);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.06);
+    transition: all 0.3s ease;
+}
+
+.tab-btn.active {
+    background: var(--secondary);
+    color: white;
+    transform: translateY(-2px) scale(1.04);
+    box-shadow: 0 6px 12px rgba(78, 205, 196, 0.4);
+}
+
+/* تغيير لون المربعات البيضاء إلى وردي فاتح ناعم */
+/* درجة وردي أغمق وأكثر حيوية للبطاقات */
+.card, .sidebar {
+    background-color: #FCE7F3; /* وردي متوسط دافئ */
+    border: 3px solid #F472B6;  /* إطار وردي غامق بارز */
+    box-shadow: 0 8px 20px rgba(244, 114, 182, 0.25);
+}
+
+/* جعل الأزرار الداخلية بيضاء ناصعة لتبرز فوق الوردي الغامق */
+.side-btn, .option-btn, .game-select-btn {
+    background-color: #FFFFFF;
+    border-color: #F472B6;
+}
+
+/* تناسق أزرار الأسهم في المتاهة مع اللون الوردي والبنفسجي */
+.arrow-btn {
+    background: linear-gradient(135deg, #EC4899, #8B5CF6);
+    box-shadow: 0 4px 8px rgba(236, 72, 153, 0.3);
+}
+
+
+.progress-bar {
+    font-size: 0.95em;
+    color: #64748B;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.story-box {
+    background: #FFFDF0;
+    border: 2px dashed #FFB703;
+    padding: 14px;
+    border-radius: 15px;
+    font-size: 1.15em;
+    line-height: 1.8;
+    margin-bottom: 12px;
+    text-align: right;
+}
+
+.illustration {
+    font-size: 3.2em;
+    margin: 8px 0;
+    background: #E0F7FA;
+    padding: 10px 22px;
+    border-radius: 15px;
+    display: inline-block;
+    animation: bounce 2s infinite;
+}
+
+.options-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin: 12px 0;
+}
+
+.option-btn {
+    padding: 13px;
+    font-size: 1.1em;
+    border: 3px solid #E2E8F0;
+    border-radius: 14px;
+    background: white;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-weight: bold;
+}
+
+.option-btn:hover {
+    background: #F0FFF4;
+    border-color: var(--secondary);
+}
+
+.option-btn.selected {
+    background: #D1FAE5;
+    border-color: #10B981;
+    color: #065F46;
+}
+
+.controls {
+    margin-top: 15px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 11px 22px;
+    font-size: 1.05em;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: bold;
+    color: white;
+    transition: transform 0.2s;
+}
+
+.btn:active { transform: scale(0.95); }
+.btn-check { background: #3B82F6; }
+.btn-key { background: #F59E0B; display: none; }
+.btn-next { background: #10B981; display: none; }
+
+.feedback {
+    margin-top: 12px;
+    font-size: 1.2em;
+    font-weight: bold;
+    padding: 10px;
+    border-radius: 12px;
+}
+
+.solution-box {
+    display: none;
+    background: #FEF3C7;
+    border: 2px solid #F59E0B;
+    padding: 12px;
+    border-radius: 12px;
+    margin-top: 12px;
+    font-size: 1.05em;
+    color: #92400E;
+    animation: fadeIn 0.3s ease;
+}
+
+/* تنسيق الألعاب */
+.game-menu {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+}
+
+.game-select-btn {
+    padding: 9px 16px;
+    border: 2px solid #8B5CF6;
+    background: #F5F3FF;
+    color: #5B21B6;
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 1em;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.game-select-btn.active, .game-select-btn:hover {
+    background: #8B5CF6;
+    color: white;
+}
+
+.maze-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 40px);
+    gap: 3px;
+    justify-content: center;
+    margin: 12px auto;
+    background: #CBD5E1;
+    padding: 6px;
+    border-radius: 12px;
+    width: fit-content;
+}
+
+.maze-cell {
+    width: 40px;
+    height: 40px;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4em;
+    border-radius: 6px;
+}
+
+.maze-wall { background: #334155; }
+
+.maze-controls {
+    display: grid;
+    grid-template-columns: repeat(3, 50px);
+    gap: 6px;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+.arrow-btn {
+    padding: 10px;
+    font-size: 1.2em;
+    background: #3B82F6;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.cross-math {
+    display: grid;
+    grid-template-columns: repeat(5, 48px);
+    gap: 5px;
+    justify-content: center;
+    margin: 12px auto;
+    direction: ltr;
+}
+
+.math-box {
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15em;
+    font-weight: bold;
+    border-radius: 8px;
+    background: #F1F5F9;
+    border: 2px solid #94A3B8;
+}
+
+.math-empty { background: transparent; border: none; }
+
+.math-input {
+    width: 42px;
+    height: 42px;
+    text-align: center;
+    font-size: 1.15em;
+    font-weight: bold;
+    border: 2px solid #F59E0B;
+    border-radius: 8px;
+    background: #FFFBEB;
+}
+
+.palette {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 12px 0;
+    flex-wrap: wrap;
+}
+
+.color-guide {
+    padding: 7px 12px;
+    border-radius: 10px;
+    border: 3px solid transparent;
+    cursor: pointer;
+    font-weight: bold;
+    background: #F8FAFC;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.color-guide.selected-brush {
+    border-color: #1E293B;
+    transform: scale(1.06);
+}
+
+.shapes-board {
+    display: grid;
+    grid-template-columns: repeat(4, 60px);
+    gap: 10px;
+    justify-content: center;
+    margin: 12px auto;
+}
+
+.shape-item {
+    width: 60px;
+    height: 60px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.shape-item:hover { transform: scale(1.08); }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+/* تخطيط الصفحة مع القائمة الجانبية */
+.app-layout {
+    display: flex;
+    max-width: 960px;
+    margin: 0 auto;
+    gap: 18px;
+    align-items: flex-start;
+}
+
+.sidebar {
+    width: 220px;
+    background: white;
+    border-radius: 20px;
+    padding: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.sidebar-title {
+    font-weight: bold;
+    color: var(--primary);
+    font-size: 1.05em;
+    padding-bottom: 8px;
+    border-bottom: 2px dashed #E2E8F0;
+    margin-bottom: 4px;
+}
+
+.side-btn {
+    width: 100%;
+    padding: 11px 14px;
+    font-size: 1.02em;
+    font-weight: bold;
+    border: 2px solid #F1F5F9;
+    border-radius: 12px;
+    background: #F8FAFC;
+    color: var(--dark);
+    cursor: pointer;
+    text-align: right;
+    transition: all 0.2s ease;
+}
+
+.side-btn:hover {
+    background: #E0F2FE;
+    border-color: #38BDF8;
+}
+
+.side-btn.active {
+    background: var(--secondary);
+    color: white;
+    border-color: var(--secondary);
+    transform: translateX(-4px);
+}
+
+.exam-btn.active { background: #F59E0B; border-color: #F59E0B; }
+.game-btn.active { background: #8B5CF6; border-color: #8B5CF6; }
+
+.menu-divider {
+    border: none;
+    border-top: 2px dashed #E2E8F0;
+    margin: 4px 0;
+}
+
+.app-layout .card {
+    flex: 1;
+    margin: 0;
+    max-width: 100%;
+}
+
+/* بطاقة النتيجة النهائية للاختبار */
+.exam-report {
+    background: #FFFBEB;
+    border: 3px solid #F59E0B;
+    border-radius: 18px;
+    padding: 20px;
+    margin-top: 15px;
+}
+
+.exam-grade {
+    font-size: 2.2em;
+    font-weight: bold;
+    color: #059669;
+    margin: 10px 0;
+}
+
+/* تجاوب الشاشة مع الهواتف الصغيرة */
+@media (max-width: 720px) {
+    .app-layout {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        box-sizing: border-box;
+    }
+    .sidebar-title, .menu-divider { display: none; }
+    .side-btn {
+        width: auto;
+        font-size: 0.95em;
+        padding: 8px 12px;
+    }
+    .side-btn.active { transform: translateY(-2px); }
+}
+/* حاوية الورود والنجوم المتصاعدة */
+.celebration-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 9999;
+}
+
+.floating-item {
+    position: absolute;
+    bottom: -50px;
+    font-size: 2.2em;
+    animation: floatUp 3.5s ease-out forwards;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg) scale(0.8);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-110vh) rotate(360deg) scale(1.4);
+        opacity: 0;
+    }
+}
+
+/* بطاقة التهنئة المتحركة عند إتمام المادة */
+.finish-card {
+    background: linear-gradient(135deg, #FFFBEB, #FEF3C7);
+    border: 3px solid #F59E0B;
+    border-radius: 20px;
+    padding: 25px;
+    margin-top: 10px;
+    animation: popBounce 0.6s ease;
+}
+
+.moving-banner {
+    font-size: 1.45em;
+    font-weight: bold;
+    color: #D97706;
+    margin: 12px 0;
+    animation: pulseText 1.5s infinite alternate;
+}
+
+@keyframes popBounce {
+    0% { transform: scale(0.7); opacity: 0; }
+    70% { transform: scale(1.05); opacity: 1; }
+    100% { transform: scale(1); }
+}
+
+@keyframes pulseText {
+    from { transform: scale(1); color: #D97706; }
+    to { transform: scale(1.06); color: #059669; }
+}
+/* حركة الطفلة التي ترقص من الفرح */
+.girl-dance {
+    animation: danceJoy 0.6s infinite alternate ease-in-out;
+    transform-origin: bottom center;
+}
+
+@keyframes danceJoy {
+    0% { transform: translateY(0) rotate(-4deg) scale(1); }
+    100% { transform: translateY(-12px) rotate(4deg) scale(1.05); }
+}
+
+/* حركة الطفلة التي تفكر بجد في الدراسة */
+.girl-think {
+    animation: thinkStudy 2s infinite ease-in-out;
+    transform-origin: bottom center;
+}
+
+@keyframes thinkStudy {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(-3deg) translateY(-3px); }
+}
+/* حركة الطفل والطفلة في الخلفية */
+.bg-mascots {
+    position: fixed;
+    bottom: 10px;
+    left: 0;
+    width: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.mascot {
+    position: fixed;
+    bottom: 15px;
+    animation: gentleFloat 2.5s infinite ease-in-out;
+}
+
+.mascot-right { right: 15px; }
+.mascot-left { left: 15px; animation-delay: 1.2s; }
+
+@keyframes gentleFloat {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-10px) rotate(2deg); }
+}
+
+.app-layout, .header {
+    position: relative;
+    z-index: 10; /* لضمان بقاء البطاقة فوق الشخصيات */
+}
+
+@media (max-width: 1120px) {
+    .mascot { width: 70px; opacity: 0.85; }
+}
+
+/* تنسيق لعبة مكملات العدد 10 (الصورة 3) */
+.bonds-grid {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin: 15px 0;
+}
+
+.bond-card {
+    background: #F8FAFC;
+    border: 2px solid #CBD5E1;
+    border-radius: 15px;
+    padding: 12px 18px;
+    text-align: center;
+    width: 110px;
+}
+
+.bond-top {
+    background: #3B82F6;
+    color: white;
+    font-weight: bold;
+    font-size: 1.3em;
+    width: 45px;
+    height: 40px;
+    line-height: 40px;
+    border-radius: 10px;
+    margin: 0 auto 12px auto;
+}
+
+.bond-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.bond-circle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #E2E8F0;
+    font-weight: bold;
+    font-size: 1.2em;
+    line-height: 40px;
+}
+
+.bond-input {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid #F59E0B;
+    background: #FFFBEB;
+    text-align: center;
+    font-size: 1.2em;
+    font-weight: bold;
+}
+
+/* تنسيق جدول الحواس الخمس (الصورة 4) */
+.senses-table {
+    width: 100%;
+    max-width: 480px;
+    margin: 15px auto;
+    border-collapse: collapse;
+    background: white;
+}
+
+.senses-table th, .senses-table td {
+    border: 2px solid #CBD5E1;
+    padding: 8px;
+    font-size: 1.5em;
+    text-align: center;
+}
+
+.senses-table th { background: #F1F5F9; }
+
+.sense-cell {
+    cursor: pointer;
+    transition: 0.2s;
+    user-select: none;
+}
+
+.sense-cell:hover { background: #FEF3C7; }
+/* تحسين العرض على شاشة الهاتف لإظهار الخلفية والطفلين بوضوح */
+@media (max-width: 720px) {
+    body {
+        padding: 10px 14px 95px 14px; /* ترك مساحة في الأسفل لظهور الطفلين كاملين */
+    }
+
+    .app-layout .card {
+        width: 92%; /* تصغير عرض المربع الأبيض قليلاً لتظهر الخلفية الملونة حوله */
+        margin: 0 auto;
+        padding: 16px;
+        border-radius: 18px;
+    }
+
+    .bg-mascots {
+        z-index: 20; /* إظهار الطفلين فوق حافة الشاشة السفلية بوضوح */
+    }
+
+    .mascot {
+        bottom: 5px;
+    }
+
+    .mascot svg {
+        width: 68px;
+        height: 80px;
+    }
+
+    .mascot-right { right: 6px; }
+    .mascot-left { left: 6px; }
+}

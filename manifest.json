@@ -1,0 +1,17 @@
+{
+  "name": "تطبيق إسراء للمراجعة - السنة الثانية ابتدائي",
+  "short_name": "إسراء",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#E0F2FE",
+  "theme_color": "#FF6B6B",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "girl.png",
+      "sizes": "192x192 512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

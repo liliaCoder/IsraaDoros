@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#FF6B6B">
+    <title>تطبيق إسراء - السنة الثانية ابتدائي</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="girl.png">
+</head>
+<body>
+    <!-- الطفل والطفلة المتحركان في الخلفية للتشجيع المستمر -->
+    <div class="bg-mascots">
+        <!-- الطفلة بالمئزر الوردي (يمين) -->
+        <div class="mascot mascot-right">
+            <svg width="110" height="130" viewBox="0 0 150 160">
+                <circle cx="42" cy="52" r="14" fill="#3E2723"/><circle cx="108" cy="52" r="14" fill="#3E2723"/>
+                <circle cx="75" cy="52" r="24" fill="#FFCCBC"/>
+                <path d="M51 48 Q75 22 99 48 Q95 30 75 30 Q55 30 51 48 Z" fill="#3E2723"/>
+                <circle cx="67" cy="50" r="3" fill="#2C3E50"/><circle cx="83" cy="50" r="3" fill="#2C3E50"/>
+                <path d="M68 58 Q75 65 82 58" stroke="#E53935" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                <path d="M55 82 Q32 65 28 45" stroke="#FF80AB" stroke-width="10" stroke-linecap="round" fill="none" class="wave-arm"/>
+                <path d="M95 82 Q115 95 110 112" stroke="#FF80AB" stroke-width="10" stroke-linecap="round" fill="none"/>
+                <path d="M53 76 L97 76 L108 130 L42 130 Z" fill="#FF80AB" stroke="#F50057" stroke-width="2"/>
+                <polygon points="62,76 75,88 75,76" fill="white"/><polygon points="88,76 75,88 75,76" fill="white"/>
+                <line x1="65" y1="130" x2="62" y2="148" stroke="#FFCCBC" stroke-width="7" stroke-linecap="round"/>
+                <line x1="85" y1="130" x2="88" y2="148" stroke="#FFCCBC" stroke-width="7" stroke-linecap="round"/>
+            </svg>
+        </div>
+
+        <!-- الطفل بالمئزر الأزرق (يسار) -->
+        <div class="mascot mascot-left">
+            <svg width="110" height="130" viewBox="0 0 150 160">
+                <circle cx="75" cy="52" r="24" fill="#FFCCBC"/>
+                <path d="M50 48 Q75 18 100 48 Q90 26 75 26 Q60 26 50 48 Z" fill="#2C3E50"/>
+                <circle cx="67" cy="50" r="3" fill="#2C3E50"/><circle cx="83" cy="50" r="3" fill="#2C3E50"/>
+                <path d="M68 58 Q75 65 82 58" stroke="#E53935" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                <path d="M55 82 Q35 95 40 112" stroke="#3B82F6" stroke-width="10" stroke-linecap="round" fill="none"/>
+                <path d="M95 82 Q118 65 122 45" stroke="#3B82F6" stroke-width="10" stroke-linecap="round" fill="none" class="wave-arm"/>
+                <path d="M53 76 L97 76 L104 130 L46 130 Z" fill="#3B82F6" stroke="#1D4ED8" stroke-width="2"/>
+                <polygon points="62,76 75,88 75,76" fill="white"/><polygon points="88,76 75,88 75,76" fill="white"/>
+                <line x1="65" y1="130" x2="62" y2="148" stroke="#FFCCBC" stroke-width="7" stroke-linecap="round"/>
+                <line x1="85" y1="130" x2="88" y2="148" stroke="#FFCCBC" stroke-width="7" stroke-linecap="round"/>
+            </svg>
+        </div>
+    </div>
+
+    <header class="header">
+        <div style="display: flex; align-items: center; gap: 10px;">
+         <img src="girl.png" alt="إسراء" style="width: 48px; height: 48px; border-radius: 12px; border: 2px solid white; object-fit: cover; background: white;">
+
+            <h1>فضاء التلميذة المجتهدة - السنة الثانية ابتدائي</h1>
+        </div>
+        <div class="score-board">
+            🏆 النقاط: <span id="score">0</span>
+            <button onclick="playSound('win')" style="background:white;border:none;border-radius:50%;cursor:pointer;margin-right:8px;padding:3px 7px;" title="تجربة الصوت">🔊</button>
+        </div>
+    </header>
+
+
+
+    <div class="app-layout">
+        <!-- القائمة الجانبية لمواد السنة الثانية ابتدائي -->
+        <aside class="sidebar">
+            <div class="sidebar-title">📚 مواد السنة 2 ابتدائي</div>
+            <button class="side-btn active" onclick="switchSubject('arabic', this)">📖 اللغة العربية</button>
+            <button class="side-btn" onclick="switchSubject('math', this)">📐 الرياضيات</button>
+            <button class="side-btn" onclick="switchSubject('islamic', this)">🕌 التربية الإسلامية</button>
+            <button class="side-btn" onclick="switchSubject('civic', this)">🤝 التربية المدنية</button>
+            <button class="side-btn" onclick="switchSubject('science', this)">🔬 التربية العلمية</button>
+            <hr class="menu-divider">
+            <button class="side-btn exam-btn" onclick="startExamMode(this)">📝 اختبارات تقييمية</button>
+            <button class="side-btn game-btn" onclick="openBreakRoom(this)">🎮 استراحة وألعاب</button>
+        </aside>
+
+        <!-- مساحة عرض التمارين والاختبارات والألعاب -->
+        <main class="card" id="quiz-container"></main>
+    </div>
+    <footer style="margin-top: 25px; padding: 12px; background: rgba(255,255,255,0.85); border-radius: 15px; max-width: 650px; margin-left: auto; margin-right: auto; font-size: 0.95em; color: #475569; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
+        💻 تطوير وبرمجة: <strong style="color: #FF6B6B;">بوشميت</strong> | جميع الحقوق محفوظة © 2026
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="main.js"></script>
+    <script src="games.js"></script>
+
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('./offline.js')
+                .then(() => console.log('التطبيق جاهز للعمل بدون إنترنت!'))
+                .catch(err => console.log('خطأ في التسجيل:', err));
+        }
+    </script>
+</body>
+</html>
